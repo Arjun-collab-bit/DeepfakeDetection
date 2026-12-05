@@ -1,0 +1,137 @@
+device=cpu variant=fusion train=2112 val=496
+training augmentation copies: ['augment', 'narrowband']; validation pooled over: ['clean', 'narrowband']
+parameters: 428,429
+[pretrain] epoch 01 loss=2.0754 val_emotion_acc=0.194
+[pretrain] epoch 02 loss=2.0468 val_emotion_acc=0.173
+[pretrain] epoch 03 loss=1.9735 val_emotion_acc=0.196
+[pretrain] epoch 04 loss=1.8852 val_emotion_acc=0.175
+[pretrain] epoch 05 loss=1.8283 val_emotion_acc=0.306
+[pretrain] epoch 06 loss=1.7566 val_emotion_acc=0.242
+[pretrain] epoch 07 loss=1.7228 val_emotion_acc=0.208
+[pretrain] epoch 08 loss=1.6473 val_emotion_acc=0.410
+[pretrain] epoch 09 loss=1.6844 val_emotion_acc=0.346
+[pretrain] epoch 10 loss=1.6188 val_emotion_acc=0.444
+[pretrain] epoch 11 loss=1.5606 val_emotion_acc=0.208
+[pretrain] epoch 12 loss=1.5577 val_emotion_acc=0.408
+[pretrain] epoch 13 loss=1.5991 val_emotion_acc=0.204
+[pretrain] epoch 14 loss=1.5366 val_emotion_acc=0.365
+[pretrain] epoch 15 loss=1.4785 val_emotion_acc=0.394
+[pretrain] epoch 16 loss=1.4520 val_emotion_acc=0.502
+[pretrain] epoch 17 loss=1.4251 val_emotion_acc=0.458
+[pretrain] epoch 18 loss=1.4465 val_emotion_acc=0.294
+[pretrain] epoch 19 loss=1.4109 val_emotion_acc=0.483
+[pretrain] epoch 20 loss=1.3801 val_emotion_acc=0.529
+[pretrain] epoch 21 loss=1.4369 val_emotion_acc=0.417
+[pretrain] epoch 22 loss=1.4226 val_emotion_acc=0.500
+[pretrain] epoch 23 loss=1.3426 val_emotion_acc=0.454
+[pretrain] epoch 24 loss=1.2985 val_emotion_acc=0.535
+[pretrain] epoch 25 loss=1.3623 val_emotion_acc=0.494
+[pretrain] epoch 26 loss=1.3375 val_emotion_acc=0.475
+[pretrain] epoch 27 loss=1.3672 val_emotion_acc=0.500
+[pretrain] epoch 28 loss=1.2381 val_emotion_acc=0.508
+[pretrain] epoch 29 loss=1.2733 val_emotion_acc=0.498
+[pretrain] epoch 30 loss=1.3139 val_emotion_acc=0.496
+[stage2] epoch 01 train_loss=0.7486 val_bce=0.6886 val_eer=0.3979
+[stage2] epoch 02 train_loss=0.7230 val_bce=0.6651 val_eer=0.2542
+[stage2] epoch 03 train_loss=0.6967 val_bce=0.5979 val_eer=0.2279
+[stage2] unfreezing acoustic backbone (lr=0.0001)
+[stage2] epoch 04 train_loss=0.6612 val_bce=0.4828 val_eer=0.1250
+[stage2] epoch 05 train_loss=0.6112 val_bce=0.3476 val_eer=0.0521
+[stage2] epoch 06 train_loss=0.5803 val_bce=0.2623 val_eer=0.0312
+[stage2] epoch 07 train_loss=0.5584 val_bce=0.2032 val_eer=0.0262
+[stage2] epoch 08 train_loss=0.5465 val_bce=0.1886 val_eer=0.0156
+[stage2] epoch 09 train_loss=0.5297 val_bce=0.1613 val_eer=0.0167
+[stage2] epoch 10 train_loss=0.5204 val_bce=0.1384 val_eer=0.0111
+[stage2] epoch 11 train_loss=0.5063 val_bce=0.1292 val_eer=0.0176
+[stage2] epoch 12 train_loss=0.4950 val_bce=0.1311 val_eer=0.0111
+[stage2] epoch 13 train_loss=0.4900 val_bce=0.1129 val_eer=0.0112
+[stage2] epoch 14 train_loss=0.4726 val_bce=0.1044 val_eer=0.0117
+[stage2] epoch 15 train_loss=0.4698 val_bce=0.1054 val_eer=0.0141
+[stage2] early stopping at epoch 15 (best epoch 10)
+training time: 1851.3s, best val EER=0.0111 @ epoch 10
+saved runs/fusion/model.pt
+device=cpu variant=acoustic train=2112 val=496
+training augmentation copies: ['augment', 'narrowband']; validation pooled over: ['clean', 'narrowband']
+parameters: 428,429
+[pretrain] epoch 01 loss=2.0754 val_emotion_acc=0.194
+[pretrain] epoch 02 loss=2.0468 val_emotion_acc=0.173
+[pretrain] epoch 03 loss=1.9735 val_emotion_acc=0.196
+[pretrain] epoch 04 loss=1.8852 val_emotion_acc=0.175
+[pretrain] epoch 05 loss=1.8283 val_emotion_acc=0.306
+[pretrain] epoch 06 loss=1.7566 val_emotion_acc=0.242
+[pretrain] epoch 07 loss=1.7228 val_emotion_acc=0.208
+[pretrain] epoch 08 loss=1.6473 val_emotion_acc=0.410
+[pretrain] epoch 09 loss=1.6844 val_emotion_acc=0.346
+[pretrain] epoch 10 loss=1.6188 val_emotion_acc=0.444
+[pretrain] epoch 11 loss=1.5606 val_emotion_acc=0.208
+[pretrain] epoch 12 loss=1.5577 val_emotion_acc=0.408
+[pretrain] epoch 13 loss=1.5991 val_emotion_acc=0.204
+[pretrain] epoch 14 loss=1.5366 val_emotion_acc=0.365
+[pretrain] epoch 15 loss=1.4785 val_emotion_acc=0.394
+[pretrain] epoch 16 loss=1.4520 val_emotion_acc=0.502
+[pretrain] epoch 17 loss=1.4251 val_emotion_acc=0.458
+[pretrain] epoch 18 loss=1.4465 val_emotion_acc=0.294
+[pretrain] epoch 19 loss=1.4109 val_emotion_acc=0.483
+[pretrain] epoch 20 loss=1.3801 val_emotion_acc=0.529
+[pretrain] epoch 21 loss=1.4369 val_emotion_acc=0.417
+[pretrain] epoch 22 loss=1.4226 val_emotion_acc=0.500
+[pretrain] epoch 23 loss=1.3426 val_emotion_acc=0.454
+[pretrain] epoch 24 loss=1.2985 val_emotion_acc=0.535
+[pretrain] epoch 25 loss=1.3623 val_emotion_acc=0.494
+[pretrain] epoch 26 loss=1.3375 val_emotion_acc=0.475
+[pretrain] epoch 27 loss=1.3672 val_emotion_acc=0.500
+[pretrain] epoch 28 loss=1.2381 val_emotion_acc=0.508
+[pretrain] epoch 29 loss=1.2733 val_emotion_acc=0.498
+[pretrain] epoch 30 loss=1.3139 val_emotion_acc=0.496
+[stage2] epoch 01 train_loss=0.7230 val_bce=0.6872 val_eer=0.4102
+[stage2] epoch 02 train_loss=0.6954 val_bce=0.6541 val_eer=0.2479
+[stage2] epoch 03 train_loss=0.6716 val_bce=0.6013 val_eer=0.2208
+[stage2] unfreezing acoustic backbone (lr=0.0001)
+[stage2] epoch 04 train_loss=0.6417 val_bce=0.4970 val_eer=0.1309
+[stage2] epoch 05 train_loss=0.5955 val_bce=0.3644 val_eer=0.0527
+[stage2] epoch 06 train_loss=0.5645 val_bce=0.2755 val_eer=0.0303
+[stage2] epoch 07 train_loss=0.5427 val_bce=0.2101 val_eer=0.0234
+[stage2] epoch 08 train_loss=0.5309 val_bce=0.1916 val_eer=0.0122
+[stage2] epoch 09 train_loss=0.5143 val_bce=0.1624 val_eer=0.0156
+[stage2] epoch 10 train_loss=0.5043 val_bce=0.1442 val_eer=0.0102
+[stage2] epoch 11 train_loss=0.4922 val_bce=0.1390 val_eer=0.0176
+[stage2] epoch 12 train_loss=0.4795 val_bce=0.1352 val_eer=0.0102
+[stage2] epoch 13 train_loss=0.4759 val_bce=0.1180 val_eer=0.0146
+[stage2] epoch 14 train_loss=0.4576 val_bce=0.1071 val_eer=0.0117
+[stage2] epoch 15 train_loss=0.4552 val_bce=0.1084 val_eer=0.0146
+[stage2] early stopping at epoch 15 (best epoch 10)
+training time: 3437.2s, best val EER=0.0102 @ epoch 10
+saved runs/acoustic/model.pt
+device=cpu variant=semantic train=2112 val=496
+training augmentation copies: ['augment', 'narrowband']; validation pooled over: ['clean', 'narrowband']
+parameters: 428,429
+[stage2] unfreezing acoustic backbone (lr=0.0001)
+[stage2] epoch 01 train_loss=0.1748 val_bce=0.6927 val_eer=0.5000
+[stage2] epoch 02 train_loss=0.1736 val_bce=0.6929 val_eer=0.5000
+[stage2] epoch 03 train_loss=0.1732 val_bce=0.6932 val_eer=0.5000
+[stage2] epoch 04 train_loss=0.1737 val_bce=0.6934 val_eer=0.5000
+[stage2] epoch 05 train_loss=0.1738 val_bce=0.6932 val_eer=0.5000
+[stage2] epoch 06 train_loss=0.1733 val_bce=0.6934 val_eer=0.5000
+[stage2] early stopping at epoch 6 (best epoch 1)
+training time: 188.1s, best val EER=0.5000 @ epoch 1
+saved runs/semantic/model.pt
+GMM class 0 fitted
+GMM class 1 fitted
+ lfcc_gmm | clean     | acc=1.0000 f1=1.0000 auc=1.0000 eer=0.00%
+ lfcc_gmm | telephone | acc=0.8790 f1=0.8707 auc=0.9710 eer=10.29%
+ acoustic | clean     | acc=0.8770 prec=1.0000 rec=0.7617 f1=0.8647 auc=0.9992 eer=1.56%
+ acoustic | telephone | acc=0.9456 prec=0.9914 rec=0.9023 f1=0.9448 auc=0.9969 eer=2.02%
+   fusion | clean     | acc=0.8750 prec=1.0000 rec=0.7578 f1=0.8622 auc=0.9992 eer=1.21%
+   fusion | telephone | acc=0.9435 prec=0.9914 rec=0.8984 f1=0.9426 auc=0.9971 eer=1.82%
+ semantic | clean     | acc=0.4839 prec=0.0000 rec=0.0000 f1=0.0000 auc=0.5000 eer=50.00%
+ semantic | telephone | acc=0.4839 prec=0.0000 rec=0.0000 f1=0.0000 auc=0.5000 eer=50.00%
+                       model condition  accuracy_%  precision_%  recall_%     f1  roc_auc  eer_%  TN  FP  FN  TP  emotion_acc_%
+LFCC-GMM (acoustic baseline)     clean      100.00       100.00    100.00 1.0000   1.0000   0.00 240   0   0 256            NaN
+LFCC-GMM (acoustic baseline) telephone       87.90        97.12     78.91 0.8707   0.9710  10.29 234   6  54 202            NaN
+    AudioGuard acoustic-only     clean       87.70       100.00     76.17 0.8647   0.9992   1.56 240   0  61 195          49.58
+    AudioGuard acoustic-only telephone       94.56        99.14     90.23 0.9448   0.9969   2.02 238   2  25 231          49.17
+    AudioGuard semantic-only     clean       48.39         0.00      0.00 0.0000   0.5000  50.00 240   0 256   0            NaN
+    AudioGuard semantic-only telephone       48.39         0.00      0.00 0.0000   0.5000  50.00 240   0 256   0            NaN
+AudioGuard multimodal fusion     clean       87.50       100.00     75.78 0.8622   0.9992   1.21 240   0  62 194          49.58
+AudioGuard multimodal fusion telephone       94.35        99.14     89.84 0.9426   0.9971   1.82 238   2  26 230          48.75
+saved runs/comparison_eer.png

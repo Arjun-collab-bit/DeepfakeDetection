@@ -1,0 +1,66 @@
+{
+  "variant": "semantic",
+  "threshold_from_val": 1.0,
+  "val_conditions": [
+    "clean",
+    "narrowband"
+  ],
+  "clean": {
+    "n": 496,
+    "accuracy": 0.4838709677419355,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "eer": 0.5,
+    "eer_threshold": 1.0,
+    "threshold": 1.0,
+    "tn": 240,
+    "fp": 0,
+    "fn": 256,
+    "tp": 0,
+    "mean_inconsistency_genuine": 1.7881394143159923e-08,
+    "mean_inconsistency_fake": 1.7881394143159923e-08,
+    "mean_weight_acoustic": 0.0,
+    "mean_weight_semantic": 1.0,
+    "accuracy_by_speaker": {
+      "Moira": 0.0,
+      "Rocko (English (US))": 0.0,
+      "Shelley (English (UK))": 0.0,
+      "Tessa": 0.0,
+      "actor21": 1.0,
+      "actor22": 1.0,
+      "actor23": 1.0,
+      "actor24": 1.0
+    }
+  },
+  "telephone": {
+    "n": 496,
+    "accuracy": 0.4838709677419355,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "eer": 0.5,
+    "eer_threshold": 1.0,
+    "threshold": 1.0,
+    "tn": 240,
+    "fp": 0,
+    "fn": 256,
+    "tp": 0,
+    "mean_inconsistency_genuine": 1.7881394143159923e-08,
+    "mean_inconsistency_fake": 1.7881394143159923e-08,
+    "mean_weight_acoustic": 0.0,
+    "mean_weight_semantic": 1.0,
+    "accuracy_by_speaker": {
+      "Moira": 0.0,
+      "Rocko (English (US))": 0.0,
+      "Shelley (English (UK))": 0.0,
+      "Tessa": 0.0,
+      "actor21": 1.0,
+      "actor22": 1.0,
+      "actor23": 1.0,
+      "actor24": 1.0
+    }
+  }
+}

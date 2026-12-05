@@ -1,0 +1,68 @@
+{
+  "variant": "fusion",
+  "threshold_from_val": 0.6644623279571533,
+  "val_conditions": [
+    "clean",
+    "narrowband"
+  ],
+  "clean": {
+    "n": 496,
+    "accuracy": 0.875,
+    "precision": 1.0,
+    "recall": 0.7578125,
+    "f1": 0.8622222222222222,
+    "roc_auc": 0.9992350260416667,
+    "eer": 0.012109375,
+    "eer_threshold": 0.22255197167396545,
+    "threshold": 0.6644623279571533,
+    "tn": 240,
+    "fp": 0,
+    "fn": 62,
+    "tp": 194,
+    "emotion_acc_genuine": 0.49583333333333335,
+    "mean_inconsistency_genuine": 0.15850743651390076,
+    "mean_inconsistency_fake": 0.07224898040294647,
+    "mean_weight_acoustic": 0.9880226850509644,
+    "mean_weight_semantic": 0.011977262794971466,
+    "accuracy_by_speaker": {
+      "Moira": 0.6719,
+      "Rocko (English (US))": 1.0,
+      "Shelley (English (UK))": 1.0,
+      "Tessa": 0.3594,
+      "actor21": 1.0,
+      "actor22": 1.0,
+      "actor23": 1.0,
+      "actor24": 1.0
+    }
+  },
+  "telephone": {
+    "n": 496,
+    "accuracy": 0.9435483870967742,
+    "precision": 0.9913793103448276,
+    "recall": 0.8984375,
+    "f1": 0.9426229508196722,
+    "roc_auc": 0.9970703125,
+    "eer": 0.018229166666666664,
+    "eer_threshold": 0.4080623984336853,
+    "threshold": 0.6644623279571533,
+    "tn": 238,
+    "fp": 2,
+    "fn": 26,
+    "tp": 230,
+    "emotion_acc_genuine": 0.4875,
+    "mean_inconsistency_genuine": 0.14891408383846283,
+    "mean_inconsistency_fake": 0.10340085625648499,
+    "mean_weight_acoustic": 0.9894735217094421,
+    "mean_weight_semantic": 0.010526485741138458,
+    "accuracy_by_speaker": {
+      "Moira": 0.7656,
+      "Rocko (English (US))": 1.0,
+      "Shelley (English (UK))": 1.0,
+      "Tessa": 0.8281,
+      "actor21": 1.0,
+      "actor22": 0.9833,
+      "actor23": 1.0,
+      "actor24": 0.9833
+    }
+  }
+}

@@ -1,0 +1,13 @@
+device=cpu variant=semantic train=2112 val=496
+training augmentation copies: ['augment', 'narrowband']; validation pooled over: ['clean', 'narrowband']
+parameters: 428,429
+[stage2] unfreezing acoustic backbone (lr=0.0001)
+[stage2] epoch 01 train_loss=0.1748 val_bce=0.6927 val_eer=0.5000
+[stage2] epoch 02 train_loss=0.1736 val_bce=0.6929 val_eer=0.5000
+[stage2] epoch 03 train_loss=0.1732 val_bce=0.6932 val_eer=0.5000
+[stage2] epoch 04 train_loss=0.1737 val_bce=0.6934 val_eer=0.5000
+[stage2] epoch 05 train_loss=0.1738 val_bce=0.6932 val_eer=0.5000
+[stage2] epoch 06 train_loss=0.1733 val_bce=0.6934 val_eer=0.5000
+[stage2] early stopping at epoch 6 (best epoch 1)
+training time: 188.1s, best val EER=0.5000 @ epoch 1
+saved runs/semantic/model.pt

@@ -1,0 +1,68 @@
+# AudioGuard configuration
+# All paths are relative to the repository root.
+
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  ravdess_dir: data/raw/ravdess
+  tts_dir: data/raw/tts_fake
+  degraded_dir: data/degraded
+  manifest: data/manifest.csv
+  features_dir: data/features
+  runs_dir: runs
+
+audio:
+  sample_rate: 16000
+  duration_s: 3.0          # clips are trimmed / padded to this length
+  pre_emphasis: 0.97
+  trim_top_db: 30          # silence trimming threshold (VAD-style)
+  spectral_gating: true    # noise reduction before feature extraction
+
+features:
+  n_fft: 512
+  hop_length: 160          # 10 ms
+  win_length: 400          # 25 ms
+  n_mels: 64
+  n_mfcc: 40               # + delta + delta-delta  -> 120 dims
+  n_lfcc: 20               # for the LFCC-GMM baseline
+  fmin: 50
+  fmax: 7600
+  f0_min: 65
+  f0_max: 500
+
+text:
+  backend: vader           # vader (default, offline) | roberta (optional, downloads weights)
+  asr: none                # none = use dataset transcript | whisper (optional)
+
+splits:
+  # Speaker / generator independent splits.
+  ravdess_val_actors: [17, 18, 19, 20]
+  ravdess_test_actors: [21, 22, 23, 24]
+  tts_val_voices: ["Rishi", "Grandpa (English (US))", "Flo (English (UK))", "Kathy"]
+  tts_test_voices: ["Moira", "Tessa", "Rocko (English (US))", "Shelley (English (UK))"]
+
+model:
+  emb_dim: 128
+  lstm_hidden: 64
+  dropout: 0.3
+  n_emotions: 8
+
+train:
+  batch_size: 32
+  pretrain_epochs: 30      # stage 1: acoustic emotion network on genuine speech (v1: 8)
+  mixup_alpha: 0.4         # mixup during emotion pre-training (0 = off; v1: off)
+  epochs: 40               # stage 2: multimodal fusion (early stopping on val EER)
+  patience: 5
+  lr: 2.0e-4
+  lr_finetune: 1.0e-4
+  weight_decay: 1.0e-2
+  warmup_frac: 0.1
+  focal_gamma: 2.0
+  emotion_loss_weight: 0.5
+  contrastive_weight: 0.1
+  spec_augment: true
+  degrade_aug_prob: 0.6    # chance of using a degraded copy of a training clip (v1: 0.5)
+  aug_conditions: [augment, narrowband]   # degraded training copies (v1: [augment])
+  val_conditions: [clean, narrowband]     # pooled for early stopping + threshold (v1: [clean])
+  device: auto             # auto | cpu | mps | cuda

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# datasets and caches are re-created by run_all.sh
+data/raw/
+data/degraded/
+data/features/
+runs/*/predictions_*.csv

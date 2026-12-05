@@ -1,0 +1,17 @@
+condition,speaker,n,v1,v2,ensemble
+clean,Moira,64,93.8,67.2,92.2
+clean,Rocko (English (US)),64,100.0,100.0,100.0
+clean,Shelley (English (UK)),64,100.0,100.0,100.0
+clean,Tessa,64,100.0,35.9,100.0
+clean,actor21,60,100.0,100.0,100.0
+clean,actor22,60,100.0,100.0,100.0
+clean,actor23,60,96.7,100.0,100.0
+clean,actor24,60,100.0,100.0,100.0
+telephone,Moira,64,45.3,76.6,71.9
+telephone,Rocko (English (US)),64,100.0,100.0,100.0
+telephone,Shelley (English (UK)),64,100.0,100.0,100.0
+telephone,Tessa,64,23.4,82.8,75.0
+telephone,actor21,60,100.0,100.0,100.0
+telephone,actor22,60,100.0,98.3,98.3
+telephone,actor23,60,100.0,100.0,100.0
+telephone,actor24,60,100.0,98.3,100.0

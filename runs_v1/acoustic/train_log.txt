@@ -1,0 +1,30 @@
+device=cpu variant=acoustic train=2112 val=496
+parameters: 428,429
+[pretrain] epoch 01 loss=2.0506 val_emotion_acc=0.188
+[pretrain] epoch 02 loss=1.8721 val_emotion_acc=0.304
+[pretrain] epoch 03 loss=1.6841 val_emotion_acc=0.312
+[pretrain] epoch 04 loss=1.5976 val_emotion_acc=0.383
+[pretrain] epoch 05 loss=1.4920 val_emotion_acc=0.325
+[pretrain] epoch 06 loss=1.4341 val_emotion_acc=0.421
+[pretrain] epoch 07 loss=1.3646 val_emotion_acc=0.438
+[pretrain] epoch 08 loss=1.3221 val_emotion_acc=0.412
+[stage2] epoch 01 train_loss=0.8654 val_bce=0.6769 val_eer=0.2417
+[stage2] epoch 02 train_loss=0.8535 val_bce=0.6373 val_eer=0.2266
+[stage2] epoch 03 train_loss=0.8326 val_bce=0.5714 val_eer=0.2319
+[stage2] unfreezing acoustic backbone (lr=0.0001)
+[stage2] epoch 04 train_loss=0.8005 val_bce=0.4775 val_eer=0.1542
+[stage2] epoch 05 train_loss=0.7428 val_bce=0.4106 val_eer=0.0990
+[stage2] epoch 06 train_loss=0.7285 val_bce=0.3158 val_eer=0.0686
+[stage2] epoch 07 train_loss=0.6988 val_bce=0.2535 val_eer=0.0417
+[stage2] epoch 08 train_loss=0.6717 val_bce=0.1994 val_eer=0.0292
+[stage2] epoch 09 train_loss=0.6544 val_bce=0.1675 val_eer=0.0161
+[stage2] epoch 10 train_loss=0.6422 val_bce=0.1406 val_eer=0.0156
+[stage2] epoch 11 train_loss=0.6266 val_bce=0.1087 val_eer=0.0039
+[stage2] epoch 12 train_loss=0.6051 val_bce=0.1147 val_eer=0.0156
+[stage2] epoch 13 train_loss=0.6015 val_bce=0.0757 val_eer=0.0040
+[stage2] epoch 14 train_loss=0.6035 val_bce=0.0729 val_eer=0.0040
+[stage2] epoch 15 train_loss=0.5703 val_bce=0.0792 val_eer=0.0125
+[stage2] epoch 16 train_loss=0.5687 val_bce=0.0631 val_eer=0.0040
+[stage2] early stopping at epoch 16 (best epoch 11)
+training time: 778.2s, best val EER=0.0039 @ epoch 11
+saved runs/acoustic/model.pt

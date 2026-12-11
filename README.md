@@ -38,8 +38,9 @@ reproduced with one command.
 ## Key results
 
 Held-out test set: **496 clips** (240 genuine, 256 fake) from **unseen actors and
-unseen TTS voices**, evaluated on clean audio and on a **telephone channel whose
-codecs never occur in training**.
+unseen TTS voices**, evaluated on clean audio and on a **telephone channel that was
+not used in training** (its G.711 codec is unseen; AAC was used in training only at
+a higher bitrate).
 
 | Model | Clean accuracy | Clean EER | Telephone accuracy | Telephone EER |
 |---|---:|---:|---:|---:|
@@ -55,13 +56,14 @@ codecs never occur in training**.
 - The final ensemble reaches **98.99 % accuracy (EER 0.21 %)** on clean audio and
   **92.94 % (EER 1.63 %)** on the unseen telephone channel.
 - On the telephone channel its EER is **about six times lower** than that of the
-  classical LFCC-GMM baseline (1.63 % vs 10.29 %).
+  classical LFCC-GMM baseline (1.63 % vs 10.29 %). The baseline was trained on clean
+  audio only, so part of this gap comes from the training data.
 - Precision is at least 99 % in every AudioGuard configuration, so genuine speakers
-  are almost never flagged; the remaining errors are missed fakes.
+  are almost never flagged; nearly all remaining errors are missed fakes.
 - **Honest finding:** the result is carried by the acoustic/prosodic branch. Because
   every clip uses one of two emotionally neutral sentences, the text-sentiment
   branch stays at chance level, so the emotion–sentiment hypothesis itself could
-  not be confirmed on this corpus (see [Limitations](#limitations)).
+  not be tested on this corpus (see [Limitations](#limitations)).
 
 ---
 
@@ -98,7 +100,7 @@ flowchart LR
 - **Loss:** class-weighted focal loss, plus an auxiliary emotion loss and a contrastive alignment term between the acoustic and text embeddings.
 - **Regularisation:** SpecAugment, mixup in pre-training, and degraded training copies.
 - **Optimisation:** AdamW with a cosine schedule and warm-up. Early stopping on validation EER.
-- **Decision threshold:** set at the EER point of the validation set, then applied unchanged to all test conditions. The test set is never used to choose anything.
+- **Decision threshold:** set at the EER point of the validation set, then applied unchanged to all test conditions. No threshold or checkpoint is chosen on the test set (but see [Limitations](#limitations) on how v2 came about).
 
 ---
 
@@ -106,7 +108,7 @@ flowchart LR
 
 | Class | Source | Clips |
 |---|---|---:|
-| Genuine | [RAVDESS](https://doi.org/10.5281/zenodo.1188976) speech: 24 actors, 8 emotions × 2 intensities × 2 sentences × 2 repetitions | 1,440 |
+| Genuine | [RAVDESS](https://doi.org/10.5281/zenodo.1188976) speech: 24 actors, 8 emotions × 2 intensities (neutral: only 1) × 2 sentences × 2 repetitions | 1,440 |
 | Deepfake | 26 macOS TTS voices reading the **same two sentences**, imitating the same 8 emotions via rate, pitch, pitch modulation and punctuation | 1,664 |
 
 | Split | Genuine | Fake | Speakers / voices |
@@ -115,7 +117,7 @@ flowchart LR
 | Validation | 240 | 256 | actors 17–20; Rishi, Grandpa (US), Flo (UK), Kathy |
 | Test | 240 | 256 | actors 21–24; Moira, Tessa, Rocko (US), Shelley (UK) |
 
-- **Speaker- and generator-disjoint splits:** no actor or voice appears in more than one split.
+- **Speaker- and voice-disjoint splits:** no actor or voice appears in more than one split. The other regional versions of two test voices, Rocko (UK) and Shelley (US), are in the training set (see [Limitations](#limitations)).
 - **Identical transcripts in both classes:** a model cannot separate the classes by reading the words.
 
 **Channel conditions**
@@ -284,7 +286,8 @@ The ensemble keeps the strengths of both models.
 | Shelley (TTS, UK English) | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
 | Actors 21–24 (genuine) | 96.7–100 | 100.0 | 100.0 | 100.0 | 98.3–100 | 98.3–100 |
 
-Almost all errors come from two unseen voices, Moira and Tessa.
+Almost all errors come from two unseen voices, Moira and Tessa. They are also the only
+test voices without a regional twin in the training set.
 
 ### Emotion recognition and the inconsistency score
 
@@ -349,9 +352,18 @@ run_all.sh             complete pipeline in one command
 - **Generator realism.** The fakes come from macOS system TTS voices, which are
   older than current zero-shot voice cloning. The perfect clean score of the LFCC-GMM
   baseline shows that these voices are easy to detect from spectral traces.
+- **Related voices across splits.** Rocko (US) and Shelley (UK) are test voices, while
+  Rocko (UK) and Shelley (US) are in the training set. The results are therefore probably
+  too optimistic for completely new voices.
+- **Influence of the test channel.** v2, and hence the ensemble, was developed after the
+  v1 results on the telephone test channel were known. The telephone results should be
+  confirmed on a new channel.
+- **Baseline training.** The LFCC-GMM was trained on clean clips only, whereas AudioGuard
+  was also trained on degraded copies.
 - **Acted speech.** RAVDESS contains acted emotions from 24 North-American actors.
 - **Simulated channel.** The telephone chain is a software simulation. It shares the
-  phone bandwidth with the v2 augmentation but uses codecs that never occur in training.
+  phone bandwidth with the v2 augmentation but uses the G.711 codec, which never occurs
+  in training, and AAC at a lower bitrate than in training.
 - **Threshold transfer.** A low EER with lower accuracy (v2 on clean audio) shows that
   a fixed threshold may not transfer to new voices. Calibration on the target channel
   would be needed in deployment.
